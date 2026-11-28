@@ -10,6 +10,8 @@ running installation does and need action or attention on upgrade.
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-11-28
+
 ### Changed
 
 - `docs/compatibility.md` no longer promises a stable API, metrics or logs
@@ -243,7 +245,8 @@ step, because of the stray release assets fixed in rc.2; use rc.2 or later.
   them.
 - A single-organization GitHub example policy.
 
-[Unreleased]: https://github.com/ate-tooling/ate-gress/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/ate-tooling/ate-gress/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/ate-tooling/ate-gress/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/ate-tooling/ate-gress/compare/v0.1.0-rc.4...v0.1.0
 [0.1.0-rc.4]: https://github.com/ate-tooling/ate-gress/compare/v0.1.0-rc.3...v0.1.0-rc.4
 [0.1.0-rc.3]: https://github.com/ate-tooling/ate-gress/compare/v0.1.0-rc.2...v0.1.0-rc.3
