@@ -139,7 +139,7 @@ jobs:
         subject-name: ${{ needs.plan.outputs.image }}
         subject-digest: ${{ steps.build.outputs.digest }}
         push-to-registry: true
-    - uses: anchore/sbom-action@66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c # v0.24.3
+    - uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
       with:
         image: ${{ needs.plan.outputs.image }}@${{ steps.build.outputs.digest }}
         # Pinned, because the SBOM attestation's predicate type names the SPDX
@@ -256,7 +256,7 @@ jobs:
           exit 1
         fi
         "${bin}" test examples/*.tests.yaml
-    - uses: anchore/sbom-action@66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c # v0.24.3
+    - uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
       with:
         path: dist
         # Pinned, for the reason the image's SBOM is.
