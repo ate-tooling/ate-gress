@@ -130,7 +130,7 @@ jobs:
         SOURCE_DATE_EPOCH: ${{ needs.plan.outputs.epoch }}
         # The build record is a run artifact nothing here uses.
         DOCKER_BUILD_RECORD_UPLOAD: false
-    - uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532 # v4.1.3
+    - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
     - run: cosign sign --yes "${IMAGE}@${DIGEST}"
       env:
         DIGEST: ${{ steps.build.outputs.digest }}
@@ -139,7 +139,7 @@ jobs:
         subject-name: ${{ needs.plan.outputs.image }}
         subject-digest: ${{ steps.build.outputs.digest }}
         push-to-registry: true
-    - uses: anchore/sbom-action@66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c # v0.24.3
+    - uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
       with:
         image: ${{ needs.plan.outputs.image }}@${{ steps.build.outputs.digest }}
         # Pinned, because the SBOM attestation's predicate type names the SPDX
@@ -181,7 +181,7 @@ jobs:
       with:
         persist-credentials: false
     - uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
-    - uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532 # v4.1.3
+    - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
     # The released chart installs exactly the image built above, by digest.
     - id: package
       run: |
@@ -256,7 +256,7 @@ jobs:
           exit 1
         fi
         "${bin}" test examples/*.tests.yaml
-    - uses: anchore/sbom-action@66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c # v0.24.3
+    - uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
       with:
         path: dist
         # Pinned, for the reason the image's SBOM is.
@@ -377,7 +377,7 @@ jobs:
         registry: ghcr.io
         username: ${{ github.actor }}
         password: ${{ secrets.GITHUB_TOKEN }}
-    - uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532 # v4.1.3
+    - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
     - uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
     - run: hack/verify-release.sh "${VERSION}" "${IMAGE}" "${CHARTS}" "${GITHUB_REPOSITORY}"
       env:
